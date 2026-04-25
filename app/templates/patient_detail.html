@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Detail - Smeltub</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.16/dist/tailwind.min.css" rel="stylesheet">
+</head>
+
+<body class="bg-gray-100 font-sans">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md mb-4">
+        <div class="container mx-auto flex items-center justify-between p-4">
+            <div class="text-xl font-bold">Smeltub</div>
+            <nav>
+                <a href="/" class="text-gray-700 hover:text-gray-900">Dashboard</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container mx-auto p-4">
+
+        <!-- Patient Demographics -->
+        <section class="bg-white shadow-md rounded-md p-4 mb-8">
+            <h1 class="text-2xl font-bold mb-4">Demographics</h1>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <p><span class="font-semibold">Name:</span> {{ patient.name }}</p>
+                    <p><span class="font-semibold">Age:</span> {{ patient.age }} years old</p>
+                    <p><span class="font-semibold">Weight:</span> {{ patient.weight }} kg</p>
+                    <p><span class="font-semibold">Gender:</span> {{ patient.gender }}</p>
+                </div>
+                <div>
+                    <p><span class="font-semibold">Smoking Status:</span> {{ patient.smoking_status }}</p>
+                    <p><span class="font-semibold">Created At:</span> {{ patient.created_at }}</p>
+                    <p><span class="font-semibold">Last Diagnosis:</span> {{ patient.last_diagnosis }}</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gas Sensor Data -->
+        <section class="bg-white shadow-md rounded-md p-4">
+            <h1 class="text-2xl font-bold mb-4">Gas Sensor Data</h1>
+            <div class="overflow-x-auto">
+                <table class="min-w-full divide-y divide-gray-200">
+                    <thead class="bg-gray-50">
+                        <tr>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Gas ID
+                            </th>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Label
+                            </th>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Conf. Score
+                            </th>
+                            <th scope="col"
+                                class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                Actions
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y divide-gray-200">
+                        <!-- Gas Sensor Data Rows -->
+                        {% for gas in patient.gases %}
+                        <tr>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm font-medium text-gray-900">{{ gas.id }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ gas.label }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap">
+                                <div class="text-sm text-gray-900">{{ gas.conf_score }}</div>
+                            </td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+                                <a href="/gasGraf?id={{ gas.data_unique_id }}" class="text-blue-500 hover:underline">See
+                                    Graph</a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                        <!-- End of Gas Sensor Data Rows -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+
+</html>
